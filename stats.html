@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .panel-wrapper {
+      min-height: 100vh;
+      padding: 90px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 2.5rem; padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(0,229,200,0.15);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .page-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.5rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 20px rgba(77,217,232,0.4);
+    }
+    .page-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* ── SEARCH BAR ── */
+    .stats-search {
+      display: flex; gap: 0.8rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stats-search input {
+      flex: 1; min-width: 220px;
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(0,229,200,0.25);
+      border-radius: 3px;
+      padding: 0.75rem 1.2rem;
+      color: var(--text-body);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+    .stats-search input:focus { border-color: var(--teal-glow); box-shadow: 0 0 12px rgba(0,229,200,0.15); }
+    .stats-search input::placeholder { color: rgba(74,128,144,0.5); }
+    .stats-search select {
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(0,229,200,0.25);
+      border-radius: 3px;
+      padding: 0.75rem 1.2rem;
+      color: var(--text-body);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      outline: none;
+      cursor: pointer;
+    }
+    .btn-search-stats {
+      padding: 0.75rem 1.8rem;
+      background: rgba(0,229,200,0.1);
+      border: 1px solid rgba(0,229,200,0.45);
+      border-radius: 3px;
+      color: var(--teal-glow);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-search-stats:hover { background: rgba(0,229,200,0.18); box-shadow: 0 0 14px rgba(0,229,200,0.25); }
+
+    /* ── STATS GRID ── */
+    .stats-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-tile {
+      background: rgba(4,14,20,0.88);
+      border: 1px solid rgba(0,229,200,0.13);
+      border-radius: 6px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      position: relative; overflow: hidden;
+    }
+    .stat-tile::after {
+      content:'';
+      position:absolute; bottom:0; left:0; right:0;
+      height:2px;
+      background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+      opacity:0; transition: opacity 0.3s;
+    }
+    .stat-tile:hover { border-color: rgba(0,229,200,0.28); box-shadow: 0 4px 24px rgba(0,229,200,0.07); }
+    .stat-tile:hover::after { opacity:1; }
+    .stat-tile-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .stat-tile-val {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.5rem;
+      color: var(--teal-glow);
+      text-shadow: 0 0 10px rgba(0,229,200,0.4);
+    }
+    .stat-tile-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* ── CHARACTER PROFILE CARD ── */
+    .char-profile-card {
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(0,229,200,0.2);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+    .char-profile-card.visible { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .char-profile-top {
+      display: flex; gap: 2rem; flex-wrap: wrap;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,229,200,0.1);
+    }
+    .char-avatar-big {
+      width: 90px; height: 90px;
+      background: linear-gradient(135deg, rgba(0,229,200,0.15), rgba(0,80,60,0.3));
+      border: 1px solid rgba(0,229,200,0.3);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      box-shadow: 0 0 24px rgba(0,229,200,0.12);
+      flex-shrink: 0;
+    }
+    .char-info-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.4rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 14px rgba(77,217,232,0.4);
+    }
+    .char-info-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .char-info-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    .char-badge {
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── STATS SECTIONS ── */
+    .stats-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .stats-box {
+      background: rgba(2,10,14,0.7);
+      border: 1px solid rgba(0,229,200,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .stats-box-head {
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px solid rgba(0,229,200,0.08);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 1.2rem;
+      border-bottom: 1px solid rgba(0,229,200,0.04);
+      font-size: 0.82rem;
+    }
+    .stats-row:last-child { border-bottom: none; }
+    .stats-key { color: var(--text-dim); font-size: 0.78rem; }
+    .stats-val { color: var(--cyan-bright); font-family: 'Cinzel', serif; font-size: 0.85rem; }
+    .stats-val.green { color: var(--green-neon); }
+    .stats-val.gold  { color: #ffd700; }
+    .stats-val.red   { color: #ff5555; }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar-wrap { margin: 0.4rem 1.2rem 0.9rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .progress-track { height: 4px; background: rgba(0,229,200,0.1); border-radius: 2px; overflow: hidden; }
+    .progress-fill  { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--teal-mid), var(--teal-glow)); box-shadow: 0 0 6px rgba(0,229,200,0.4); transition: width 1s var(--ease-out); }
+
+    /* ── SERVER STATS ── */
+    .server-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(0,229,200,0.1);
+    }
+  </style>
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+    <li><a href="ranking.html">Ranking</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="panel.html" class="btn-nav-secondary">← Panel</a>
+    <a href="ranking.html" class="btn-nav-primary">🏆 Ranking</a>
+  </div>
+</nav>
+
+<div class="panel-wrapper">
+
+  <!-- PAGE TOP -->
+  <div class="page-top">
+    <div>
+      <div class="page-eyebrow">Players Stats</div>
+      <div class="page-title">📊 Estadísticas</div>
+    </div>
+    <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+      <a href="panel.html" style="padding:0.5rem 1rem;background:rgba(0,229,200,0.07);border:1px solid rgba(0,229,200,0.2);border-radius:3px;color:var(--teal-glow);font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;">← Panel</a>
+      <a href="ranking.html" style="padding:0.5rem 1rem;background:rgba(0,229,200,0.07);border:1px solid rgba(0,229,200,0.2);border-radius:3px;color:var(--teal-glow);font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;">🏆 Ranking</a>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="stats-search">
+    <input type="text" id="stats-char-input" placeholder="Buscar personaje..." autocomplete="off">
+    <select id="stats-realm-sel">
+      <option value="drakvelorn">Drakvelorn</option>
+    </select>
+    <button class="btn-search-stats" onclick="loadCharStats()">Buscar</button>
+  </div>
+
+  <!-- SERVER OVERVIEW TILES -->
+  <div class="section-label">Estadísticas del Servidor</div>
+  <div class="stats-overview">
+    <div class="stat-tile">
+      <div class="stat-tile-icon">🌍</div>
+      <div class="stat-tile-val" id="sv-online">—</div>
+      <div class="stat-tile-label">Jugadores Online</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-icon">👥</div>
+      <div class="stat-tile-val" id="sv-total">—</div>
+      <div class="stat-tile-label">Cuentas Totales</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-icon">⚔️</div>
+      <div class="stat-tile-val" id="sv-chars">—</div>
+      <div class="stat-tile-label">Personajes</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-icon">🏆</div>
+      <div class="stat-tile-val" id="sv-guilds">—</div>
+      <div class="stat-tile-label">Guilds Activos</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-icon">💀</div>
+      <div class="stat-tile-val" id="sv-kills">—</div>
+      <div class="stat-tile-label">Mobs Eliminados</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-tile-icon">🛡️</div>
+      <div class="stat-tile-val" id="sv-pvp">—</div>
+      <div class="stat-tile-label">Kills PvP Totales</div>
+    </div>
+  </div>
+
+  <!-- CHARACTER PROFILE (shown after search) -->
+  <div class="char-profile-card" id="char-profile-card">
+    <div class="char-profile-top">
+      <div class="char-avatar-big" id="cp-avatar">⚔️</div>
+      <div>
+        <div class="char-info-name" id="cp-name">—</div>
+        <div class="char-info-sub" id="cp-sub">—</div>
+        <div class="char-info-badges" id="cp-badges"></div>
+      </div>
+    </div>
+    <div class="stats-columns" id="cp-stats-cols"></div>
+  </div>
+
+  <!-- MY STATS (si está logueado) -->
+  <div id="my-stats-section">
+    <div class="section-label" style="margin-top:2rem;">Mis Estadísticas — <span id="my-char-name" style="color:var(--cyan-bright);">Personaje activo</span></div>
+
+    <div class="stats-columns">
+      <div class="stats-box">
+        <div class="stats-box-head">⚔️ Combate</div>
+        <div class="stats-row"><span class="stats-key">Kills en PvP</span><span class="stats-val" id="my-pvpkills">1.240</span></div>
+        <div class="stats-row"><span class="stats-key">Muertes en PvP</span><span class="stats-val red" id="my-pvpdeaths">380</span></div>
+        <div class="stats-row"><span class="stats-key">K/D Ratio</span><span class="stats-val green" id="my-kd">3.26</span></div>
+        <div class="stats-row"><span class="stats-key">Mobs eliminados</span><span class="stats-val" id="my-mobkills">18.430</span></div>
+        <div class="stats-row"><span class="stats-key">Daño total infligido</span><span class="stats-val" id="my-dmg">4.2M</span></div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stats-box-head">🏆 PvP</div>
+        <div class="stats-row"><span class="stats-key">Rating Arena</span><span class="stats-val gold" id="my-arena">1.850</span></div>
+        <div class="stats-row"><span class="stats-key">Temporada</span><span class="stats-val" id="my-season">Temporada 1</span></div>
+        <div class="stats-row"><span class="stats-key">Victorias BG</span><span class="stats-val green" id="my-bgwins">224</span></div>
+        <div class="stats-row"><span class="stats-key">Honor Total</span><span class="stats-val" id="my-honor">142.600</span></div>
+        <div class="stats-row"><span class="stats-key">Puntos Arena</span><span class="stats-val gold" id="my-arenapts">3.400</span></div>
+
+        <!-- Progress rating -->
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>Rating</span><span>1850 / 2200</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:84%"></div></div>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stats-box-head">🛡️ PvE</div>
+        <div class="stats-row"><span class="stats-key">Raids completadas</span><span class="stats-val" id="my-raids">47</span></div>
+        <div class="stats-row"><span class="stats-key">Jefes derrotados</span><span class="stats-val" id="my-bosses">218</span></div>
+        <div class="stats-row"><span class="stats-key">Dungeons</span><span class="stats-val" id="my-dgs">163</span></div>
+        <div class="stats-row"><span class="stats-key">Logros</span><span class="stats-val gold" id="my-achievements">1.240 pts</span></div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-label"><span>ICC Progreso</span><span>10/12 jefes</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:83%"></div></div>
+        </div>
+      </div>
+
+      <div class="stats-box">
+        <div class="stats-box-head">💼 Profesiones</div>
+        <div class="stats-row"><span class="stats-key">Herrería</span><span class="stats-val" id="my-prof1">450 / 450</span></div>
+        <div class="stats-row"><span class="stats-key">Minería</span><span class="stats-val" id="my-prof2">450 / 450</span></div>
+        <div class="stats-row"><span class="stats-key">Primeros Auxilios</span><span class="stats-val">450 / 450</span></div>
+        <div class="stats-row"><span class="stats-key">Pesca</span><span class="stats-val">320 / 450</span></div>
+        <div class="stats-row"><span class="stats-key">Cocina</span><span class="stats-val">410 / 450</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end panel-wrapper -->
+
+<script src="js/main.js"></script>
+<script>
+// ── TODO: Reemplazar con llamadas reales al backend ──
+// GET /api/server/stats  → jugadores online, totales, etc.
+// GET /api/character/:name/stats → stats del personaje
+
+const MOCK_SERVER = {
+  online: 142, total: 1840, chars: 4200, guilds: 38,
+  mobKills: '2.4M', pvpKills: '318K'
+};
+const MOCK_CHARS = {
+  Valdris: {
+    name:'Valdris', class:'Death Knight', race:'Humano', level:80, guild:'Orden del Crepúsculo',
+    ilvl:245, faction:'Alianza', pvpKills:1240, pvpDeaths:380, kd:'3.26', mobKills:18430,
+    arenaRating:1850, bgWins:224, honor:142600, raids:47, bosses:218, dgs:163,
+  }
+};
+
+function loadServerStats() {
+  const s = MOCK_SERVER;
+  document.getElementById('sv-online').textContent  = s.online.toLocaleString();
+  document.getElementById('sv-total').textContent   = s.total.toLocaleString();
+  document.getElementById('sv-chars').textContent   = s.chars.toLocaleString();
+  document.getElementById('sv-guilds').textContent  = s.guilds;
+  document.getElementById('sv-kills').textContent   = s.mobKills;
+  document.getElementById('sv-pvp').textContent     = s.pvpKills;
+}
+
+function loadCharStats() {
+  const name = document.getElementById('stats-char-input').value.trim();
+  if (!name) return;
+  const c = MOCK_CHARS[name] || {
+    name, class:'Desconocido', race:'—', level:'—', guild:'—',
+    ilvl:'—', pvpKills:0, pvpDeaths:0, kd:'—', mobKills:0,
+    arenaRating:0, bgWins:0, honor:0, raids:0, bosses:0, dgs:0
+  };
+
+  const card = document.getElementById('char-profile-card');
+  card.classList.add('visible');
+  document.getElementById('cp-name').textContent = c.name;
+  document.getElementById('cp-sub').textContent  = `${c.class} · Nivel ${c.level} · ${c.race}`;
+  document.getElementById('cp-badges').innerHTML = `
+    <span class="char-badge" style="background:rgba(0,229,200,0.1);border:1px solid rgba(0,229,200,0.3);color:var(--teal-glow);">Nivel ${c.level}</span>
+    <span class="char-badge" style="background:rgba(0,229,200,0.1);border:1px solid rgba(0,229,200,0.3);color:var(--teal-glow);">ilvl ${c.ilvl}</span>
+    ${c.guild !== '—' ? `<span class="char-badge" style="background:rgba(255,200,0,0.08);border:1px solid rgba(255,200,0,0.3);color:#ffd700;">&lt;${c.guild}&gt;</span>` : ''}
+  `;
+  document.getElementById('cp-stats-cols').innerHTML = `
+    <div class="stats-box">
+      <div class="stats-box-head">⚔️ Combate</div>
+      <div class="stats-row"><span class="stats-key">Kills PvP</span><span class="stats-val">${c.pvpKills.toLocaleString()}</span></div>
+      <div class="stats-row"><span class="stats-key">Muertes PvP</span><span class="stats-val red">${c.pvpDeaths.toLocaleString()}</span></div>
+      <div class="stats-row"><span class="stats-key">K/D</span><span class="stats-val green">${c.kd}</span></div>
+      <div class="stats-row"><span class="stats-key">Mobs</span><span class="stats-val">${c.mobKills.toLocaleString()}</span></div>
+    </div>
+    <div class="stats-box">
+      <div class="stats-box-head">🏆 PvP</div>
+      <div class="stats-row"><span class="stats-key">Arena Rating</span><span class="stats-val gold">${c.arenaRating}</span></div>
+      <div class="stats-row"><span class="stats-key">Victorias BG</span><span class="stats-val green">${c.bgWins}</span></div>
+      <div class="stats-row"><span class="stats-key">Honor</span><span class="stats-val">${c.honor.toLocaleString()}</span></div>
+    </div>
+    <div class="stats-box">
+      <div class="stats-box-head">🛡️ PvE</div>
+      <div class="stats-row"><span class="stats-key">Raids</span><span class="stats-val">${c.raids}</span></div>
+      <div class="stats-row"><span class="stats-key">Bosses</span><span class="stats-val">${c.bosses}</span></div>
+      <div class="stats-row"><span class="stats-key">Dungeons</span><span class="stats-val">${c.dgs}</span></div>
+    </div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', loadServerStats);
+document.getElementById('stats-char-input').addEventListener('keydown', e => { if(e.key==='Enter') loadCharStats(); });
+</script>
+</body>
+</html>

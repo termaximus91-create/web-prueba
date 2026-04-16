@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="como-jugar.html">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+</nav>
+
+<div class="auth-bg"></div>
+
+<div class="auth-page">
+  <div class="auth-card" style="max-width:440px;">
+    <div class="auth-emblem">🔥</div>
+    <div class="auth-title">Drakvelorn</div>
+    <div class="auth-subtitle">Ingresá a tu cuenta</div>
+
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label class="form-label" for="login-user">Usuario o Email</label>
+        <input type="text" id="login-user" class="form-input" placeholder="Tu nombre de usuario" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-pass">Contraseña</label>
+        <input type="password" id="login-pass" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;">
+        <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:var(--text-dim);cursor:pointer;">
+          <input type="checkbox" id="remember" style="accent-color:var(--teal-glow);">
+          Recordarme
+        </label>
+        <a href="#" style="font-size:0.72rem;color:var(--text-dim);text-decoration:none;font-family:'Cinzel',serif;letter-spacing:1px;transition:var(--transition);"
+           onmouseover="this.style.color='var(--teal-glow)'" onmouseout="this.style.color='var(--text-dim)'">
+          ¿Olvidaste tu contraseña?
+        </a>
+      </div>
+
+      <div id="login-error" style="display:none;background:rgba(232,86,10,0.1);border:1px solid rgba(232,86,10,0.4);border-radius:3px;padding:10px 14px;font-size:0.8rem;color:#ff8855;margin-bottom:1rem;font-family:'Cinzel',serif;letter-spacing:1px;"></div>
+      <div id="login-ok" style="display:none;background:rgba(0,200,100,0.1);border:1px solid rgba(0,200,100,0.3);border-radius:3px;padding:10px 14px;font-size:0.8rem;color:#00ff88;margin-bottom:1rem;font-family:'Cinzel',serif;letter-spacing:1px;"></div>
+
+      <button type="submit" class="form-submit">⚔️ Ingresar al Servidor</button>
+    </form>
+
+    <div class="form-divider">o</div>
+
+    <div class="auth-alt">
+      ¿No tenés cuenta? <a href="register.html">Crear una cuenta</a>
+    </div>
+    <div class="auth-alt" style="margin-top:0.5rem;">
+      <a href="index.html">← Volver al inicio</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  const user    = document.getElementById('login-user').value.trim();
+  const pass    = document.getElementById('login-pass').value;
+  const errorEl = document.getElementById('login-error');
+  const okEl    = document.getElementById('login-ok');
+  const btn     = e.target.querySelector('.form-submit');
+
+  btn.textContent = '⏳ Verificando...';
+  btn.disabled = true;
+  errorEl.style.display = 'none';
+  okEl.style.display = 'none';
+
+  // ── TODO: Conectar con backend ──
+  // fetch('/api/auth/login', { method:'POST', body: JSON.stringify({user, pass}) })
+  //   .then(r => r.json())
+  //   .then(data => { if(data.token) { localStorage.setItem('drk_token', data.token); window.location.href='panel.html'; } })
+
+  setTimeout(() => {
+    btn.textContent = '⚔️ Ingresar al Servidor';
+    btn.disabled = false;
+    // DEMO: simula login exitoso → redirige al panel
+    okEl.textContent = '✔ Acceso concedido. Redirigiendo al panel...';
+    okEl.style.display = 'block';
+    setTimeout(() => { window.location.href = 'panel.html'; }, 1200);
+  }, 1400);
+}
+</script>
+</body>
+</html>

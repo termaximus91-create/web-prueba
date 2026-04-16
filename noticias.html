@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noticias — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .page-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 70px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="como-jugar.html">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html" style="color:var(--teal-glow);">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-nav-secondary">Ingresar</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+  <button class="navbar-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="caracteristicas.html">Características</a>
+  <a href="rates.html">Rates</a>
+  <a href="como-jugar.html">Cómo Jugar</a>
+  <a href="comunidad.html">Comunidad</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="armeria.html">Armería</a>
+  <a href="login.html">Ingresar</a>
+  <a href="register.html" class="mobile-cta">Registrarse</a>
+</div>
+
+<!-- NOTICIAS -->
+<section class="section news-section page-hero" id="noticias">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Últimas noticias</span>
+      <h2 class="section-title">Desde el Frente</h2>
+      <p class="section-desc">Actualizaciones, parches y eventos del mundo de Drakvelorn.</p>
+    </div>
+    <div class="news-grid">
+      <a href="#" class="news-card news-card-featured reveal">
+        <div class="news-card-media">
+          <div class="news-card-bg" style="background:radial-gradient(ellipse at 30% 40%,rgba(200,100,10,.35) 0%,rgba(8,14,28,.95) 65%);"></div>
+          <span class="news-card-emoji">&#127984;</span>
+        </div>
+        <div class="news-card-content">
+          <span class="news-tag news-tag-announce">&#9876; Anuncio</span>
+          <h3 class="news-card-title">Apertura Oficial — 27 de Mayo 2026</h3>
+          <p class="news-card-desc">Las puertas de Drakvelorn se abren. Todos los reinos y continentes estarán disponibles desde el día uno.</p>
+          <span class="news-card-cta">Leer más <span>&#8594;</span></span>
+        </div>
+      </a>
+      <a href="#" class="news-card reveal">
+        <div class="news-card-media">
+          <div class="news-card-bg" style="background:radial-gradient(ellipse at 30% 40%,rgba(26,80,160,.35) 0%,rgba(8,14,28,.95) 65%);"></div>
+          <span class="news-card-emoji">&#129514;</span>
+        </div>
+        <div class="news-card-content">
+          <span class="news-tag news-tag-beta">&#129514; Beta</span>
+          <h3 class="news-card-title">Beta Pública Abierta — Probá Ahora</h3>
+          <p class="news-card-desc">Registrate y formá parte de la beta. Reportá bugs y ganá recompensas exclusivas para el lanzamiento.</p>
+          <span class="news-card-cta">Leer más <span>&#8594;</span></span>
+        </div>
+      </a>
+      <a href="#" class="news-card reveal">
+        <div class="news-card-media">
+          <div class="news-card-bg" style="background:radial-gradient(ellipse at 30% 40%,rgba(80,20,120,.35) 0%,rgba(8,14,28,.95) 65%);"></div>
+          <span class="news-card-emoji">&#10052;</span>
+        </div>
+        <div class="news-card-content">
+          <span class="news-tag news-tag-update">&#128296; Actualización</span>
+          <h3 class="news-card-title">Scripts de ICC Completamente Revisados</h3>
+          <p class="news-card-desc">El Castillo de la Corona de Hielo cuenta ahora con todas sus mecánicas corregidas. ¿Podés derrotar al Rey Exánime?</p>
+          <span class="news-card-cta">Leer más <span>&#8594;</span></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    <div style="display:flex; justify-content:center; gap:1rem; margin-top:3.5rem;">
+      <a href="comunidad.html" class="btn-nav-secondary">← Comunidad</a>
+      <a href="armeria.html" class="btn-nav-primary">Armería →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">DRAK<span>VELORN</span></span>
+      <p class="footer-tagline">Wrath of the Lich King &middot; 3.3.5a</p>
+    </div>
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="como-jugar.html">Cómo Jugar</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="armeria.html">Armería</a></li>
+        <li><a href="register.html">Registrarse</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>Drakvelorn WoW es un servidor privado sin fines de lucro. World of Warcraft&reg; es marca registrada de Blizzard Entertainment&reg;. Este proyecto no tiene afiliación oficial.</p>
+    <p>&copy; 2026 Drakvelorn Team</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

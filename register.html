@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrarse — Drakvelorn WoW</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo">Drak<span>velorn</span></a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+    <li><a href="index.html">Ranking</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-secondary">Ingresar</a>
+  </div>
+</nav>
+
+<!-- FONDO -->
+<div class="auth-bg"></div>
+
+<!-- FORMULARIO -->
+<div class="auth-page">
+  <div class="auth-card" style="max-width:500px;">
+    <div class="auth-emblem">⚔️</div>
+    <div class="auth-title">Unite</div>
+    <div class="auth-subtitle">Creá tu cuenta en Drakvelorn</div>
+
+    <form id="register-form" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label class="form-label" for="reg-user">Nombre de usuario</label>
+        <input
+          type="text"
+          id="reg-user"
+          class="form-input"
+          placeholder="Mínimo 4 caracteres"
+          minlength="4"
+          maxlength="20"
+          required
+          autocomplete="username"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Correo electrónico</label>
+        <input
+          type="email"
+          id="reg-email"
+          class="form-input"
+          placeholder="tu@correo.com"
+          required
+          autocomplete="email"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-pass">Contraseña</label>
+        <input
+          type="password"
+          id="reg-pass"
+          class="form-input"
+          placeholder="Mínimo 8 caracteres"
+          minlength="8"
+          required
+          autocomplete="new-password"
+          oninput="checkStrength(this.value)"
+        >
+        <!-- Barra de fortaleza -->
+        <div id="strength-bar" style="margin-top:6px;height:3px;border-radius:2px;transition:all 0.4s;width:0%;background:var(--text-dim);"></div>
+        <div id="strength-label" style="font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);margin-top:4px;font-family:'Cinzel',serif;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-pass2">Confirmar contraseña</label>
+        <input
+          type="password"
+          id="reg-pass2"
+          class="form-input"
+          placeholder="Repetí tu contraseña"
+          minlength="8"
+          required
+          autocomplete="new-password"
+        >
+      </div>
+
+      <div class="form-group" style="display:flex;align-items:flex-start;gap:0.7rem;margin-top:1rem;">
+        <input type="checkbox" id="reg-tos" style="margin-top:3px;accent-color:var(--gold);" required>
+        <label for="reg-tos" style="font-size:0.8rem;color:var(--text-dim);line-height:1.5;cursor:pointer;">
+          Acepto los <a href="#" style="color:var(--gold-light);text-decoration:none;">Términos de Servicio</a>
+          y la <a href="#" style="color:var(--gold-light);text-decoration:none;">Política de Privacidad</a>
+        </label>
+      </div>
+
+      <div id="reg-error" style="display:none;background:rgba(232,86,10,0.1);border:1px solid rgba(232,86,10,0.4);border-radius:3px;padding:10px 14px;font-size:0.8rem;color:#ff8855;margin-bottom:1rem;font-family:'Cinzel',serif;letter-spacing:1px;"></div>
+      <div id="reg-ok" style="display:none;background:rgba(0,200,100,0.1);border:1px solid rgba(0,200,100,0.3);border-radius:3px;padding:10px 14px;font-size:0.8rem;color:#00ff88;margin-bottom:1rem;font-family:'Cinzel',serif;letter-spacing:1px;"></div>
+
+      <button type="submit" class="form-submit">🔥 Crear Cuenta</button>
+    </form>
+
+    <div class="form-divider">ya tenés cuenta?</div>
+
+    <div class="auth-alt">
+      <a href="login.html">Ingresar al servidor</a>
+    </div>
+
+    <div class="auth-alt" style="margin-top:0.5rem;">
+      <a href="index.html">← Volver al inicio</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function checkStrength(val) {
+  const bar   = document.getElementById('strength-bar');
+  const label = document.getElementById('strength-label');
+  if (!val) { bar.style.width = '0'; label.textContent = ''; return; }
+
+  let score = 0;
+  if (val.length >= 8)              score++;
+  if (val.length >= 12)             score++;
+  if (/[A-Z]/.test(val))           score++;
+  if (/[0-9]/.test(val))           score++;
+  if (/[^A-Za-z0-9]/.test(val))    score++;
+
+  const configs = [
+    { w:'20%',  color:'#e83030', text:'MUY DÉBIL' },
+    { w:'40%',  color:'#e87530', text:'DÉBIL'     },
+    { w:'60%',  color:'#e8c030', text:'REGULAR'   },
+    { w:'80%',  color:'#80c030', text:'FUERTE'    },
+    { w:'100%', color:'#00d060', text:'MUY FUERTE' },
+  ];
+
+  const c = configs[Math.min(score - 1, 4)] || configs[0];
+  bar.style.width      = c.w;
+  bar.style.background = c.color;
+  bar.style.boxShadow  = `0 0 8px ${c.color}`;
+  label.textContent    = c.text;
+  label.style.color    = c.color;
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const pass1   = document.getElementById('reg-pass').value;
+  const pass2   = document.getElementById('reg-pass2').value;
+  const errorEl = document.getElementById('reg-error');
+  const okEl    = document.getElementById('reg-ok');
+  const btn     = e.target.querySelector('.form-submit');
+
+  errorEl.style.display = 'none';
+  okEl.style.display    = 'none';
+
+  if (pass1 !== pass2) {
+    errorEl.textContent = 'Las contraseñas no coinciden.';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  btn.textContent = '⏳ Creando cuenta...';
+  btn.disabled    = true;
+
+  // Aquí conectás con tu backend
+  setTimeout(() => {
+    btn.textContent = '🔥 Crear Cuenta';
+    btn.disabled    = false;
+    okEl.textContent = '¡Cuenta pre-registrada! Te avisaremos cuando el servidor abra el 7 de mayo. ⚔️';
+    okEl.style.display = 'block';
+    e.target.reset();
+    document.getElementById('strength-bar').style.width = '0';
+    document.getElementById('strength-label').textContent = '';
+  }, 1500);
+}
+</script>
+</body>
+</html>

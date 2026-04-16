@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Usuario — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+
+    /* ── FONDO ÉPICO ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url('FONDOQUE_QUIERO.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      z-index: 0;
+      /* desaturar ligeramente para que no compita con la UI */
+      filter: saturate(0.85) brightness(0.55);
+    }
+
+    /* Overlay degradado encima del fondo — oscurece más arriba y más abajo */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(2,8,14,0.72) 0%,
+          rgba(2,8,14,0.35) 30%,
+          rgba(2,8,14,0.40) 65%,
+          rgba(2,8,14,0.82) 100%
+        );
+      z-index: 0;
+    }
+
+    /* Canvas de partículas sigue encima */
+    #particles-canvas { z-index: 2; }
+
+    /* ── PANEL LAYOUT ── */
+    .panel-wrapper {
+      min-height: 100vh;
+      padding: 90px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── PANEL HEADER ── */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      background: rgba(2,10,16,0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0,229,200,0.15);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .panel-user-info {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .panel-avatar {
+      width: 64px; height: 64px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(0,229,200,0.2), rgba(0,100,80,0.3));
+      border: 1px solid rgba(0,229,200,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 20px rgba(0,229,200,0.15);
+    }
+    .panel-username {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.3rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 16px rgba(77,217,232,0.5);
+    }
+    .panel-account-id {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 4px 12px;
+      background: rgba(0,229,200,0.08);
+      border: 1px solid rgba(0,229,200,0.3);
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .panel-badge.vip {
+      background: rgba(255,200,0,0.08);
+      border-color: rgba(255,200,0,0.35);
+      color: #ffd700;
+    }
+
+    /* ── PANEL NAV TABS ── */
+    .panel-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0,229,200,0.12);
+      overflow-x: auto;
+      background: rgba(2,10,16,0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 6px 6px 0 0;
+      padding: 0 0.5rem;
+    }
+    .panel-tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 0.9rem 1.6rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+    .panel-tab:hover { color: var(--text-body); }
+    .panel-tab.active {
+      color: var(--teal-glow);
+      border-bottom-color: var(--teal-glow);
+      text-shadow: 0 0 8px rgba(0,229,200,0.4);
+    }
+
+    /* ── SECTION VISIBILITY ── */
+    .panel-section { display: none; animation: fadeIn 0.3s ease; }
+    .panel-section.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+    /* ── CARDS GRID ── */
+    .panel-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+    }
+    .panel-card {
+      background: rgba(2,10,16,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0,229,200,0.18);
+      border-radius: 6px;
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .panel-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0;
+      height:2px;
+      background: linear-gradient(90deg, transparent, var(--teal-glow), transparent);
+      opacity:0;
+      transition: opacity 0.3s ease;
+    }
+    .panel-card:hover { border-color: rgba(0,229,200,0.3); box-shadow: 0 4px 30px rgba(0,229,200,0.08); }
+    .panel-card:hover::before { opacity:1; }
+    .panel-card-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .panel-card-value {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.6rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 12px rgba(77,217,232,0.4);
+      margin-bottom: 0.3rem;
+    }
+    .panel-card-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* ── CHARACTERS TABLE ── */
+    .panel-table-wrap {
+      background: rgba(2,10,16,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0,229,200,0.14);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .panel-table-head {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(0,229,200,0.1);
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+    }
+    .panel-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .panel-table th {
+      padding: 0.8rem 1.5rem;
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      background: rgba(0,229,200,0.04);
+      border-bottom: 1px solid rgba(0,229,200,0.08);
+    }
+    .panel-table td {
+      padding: 0.9rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-body);
+      border-bottom: 1px solid rgba(0,229,200,0.05);
+    }
+    .panel-table tr:last-child td { border-bottom: none; }
+    .panel-table tr:hover td { background: rgba(0,229,200,0.03); }
+    .char-name { font-family: 'Cinzel', serif; color: var(--cyan-bright); }
+    .char-class {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+    }
+    .cls-death-knight { background:rgba(196,30,59,0.15); color:#c41e3b; border:1px solid rgba(196,30,59,0.3); }
+    .cls-paladin       { background:rgba(244,140,186,0.1); color:#f48cba; border:1px solid rgba(244,140,186,0.25); }
+    .cls-warrior       { background:rgba(198,155,109,0.1); color:#c69b6d; border:1px solid rgba(198,155,109,0.25); }
+    .cls-mage          { background:rgba(63,199,235,0.1); color:#3fc7eb; border:1px solid rgba(63,199,235,0.25); }
+    .cls-druid         { background:rgba(255,124,10,0.1); color:#ff7c0a; border:1px solid rgba(255,124,10,0.25); }
+
+    /* ── ACCOUNT INFO SECTION ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .info-box {
+      background: rgba(2,10,16,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0,229,200,0.14);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .info-box-head {
+      padding: 0.9rem 1.3rem;
+      border-bottom: 1px solid rgba(0,229,200,0.1);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+    }
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.3rem;
+      border-bottom: 1px solid rgba(0,229,200,0.05);
+      font-size: 0.83rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-key {
+      color: var(--text-dim);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .info-val { color: var(--text-body); }
+    .info-val.highlight { color: var(--cyan-bright); font-family: 'Cinzel', serif; }
+
+    /* ── CHANGE PASSWORD FORM ── */
+    .change-pass-form {
+      max-width: 460px;
+      background: rgba(4,14,20,0.85);
+      border: 1px solid rgba(0,229,200,0.14);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .change-pass-form .form-group { margin-bottom: 1rem; }
+    .change-pass-form .form-label { font-size: 0.7rem; }
+
+    /* ── SECTION TITLE ── */
+    .panel-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      color: var(--teal-glow);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(0,229,200,0.1);
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-dim);
+    }
+    .empty-state-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+    .empty-state-text { font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px; }
+
+    /* ── COMING SOON BADGE ── */
+    .coming-soon {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(255,200,50,0.08);
+      border: 1px solid rgba(255,200,50,0.25);
+      border-radius: 2px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 2px;
+      color: #ffd700;
+      text-transform: uppercase;
+      vertical-align: middle;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="como-jugar.html">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="index.html" class="btn-nav-secondary">← Inicio</a>
+    <a href="#" onclick="logout()" class="btn-nav-primary">Cerrar Sesión</a>
+  </div>
+</nav>
+
+<!-- PANEL -->
+<div class="panel-wrapper">
+
+  <!-- HEADER -->
+  <div class="panel-header">
+    <div class="panel-user-info">
+      <div class="panel-avatar">⚔️</div>
+      <div>
+        <div class="panel-username" id="panel-username">Aventurero</div>
+        <div class="panel-account-id">ID de Cuenta: <span id="panel-accid">#00001</span></div>
+        <div class="panel-badge" id="panel-rank-badge">
+          <span>⚡</span> Jugador
+        </div>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.6rem;letter-spacing:3px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;">Último acceso</div>
+      <div style="font-size:0.82rem;color:var(--text-body);" id="last-login">—</div>
+      <div style="margin-top:8px;">
+        <a href="stats.html" style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;color:var(--teal-glow);text-decoration:none;text-transform:uppercase;margin-right:1rem;">📊 Stats</a>
+        <a href="ranking.html" style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;color:var(--teal-glow);text-decoration:none;text-transform:uppercase;margin-right:1rem;">🏆 Ranking</a>
+        <a href="vip.html" style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;color:#ffd700;text-decoration:none;text-transform:uppercase;">⭐ VIP</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="panel-tabs">
+    <button class="panel-tab active" onclick="switchTab('overview', this)">🏠 Resumen</button>
+    <button class="panel-tab" onclick="switchTab('characters', this)">⚔️ Personajes</button>
+    <button class="panel-tab" onclick="switchTab('account', this)">🔧 Cuenta</button>
+    <button class="panel-tab" onclick="switchTab('tickets', this)">📩 Soporte</button>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <div class="panel-section active" id="tab-overview">
+    <div class="panel-section-title">Resumen de Cuenta</div>
+
+    <div class="panel-cards">
+      <div class="panel-card">
+        <div class="panel-card-icon">⚔️</div>
+        <div class="panel-card-value" id="stat-chars">3</div>
+        <div class="panel-card-label">Personajes</div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-icon">🏆</div>
+        <div class="panel-card-value" id="stat-rank">#142</div>
+        <div class="panel-card-label">Posición Ranking</div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-icon">💎</div>
+        <div class="panel-card-value" id="stat-coins">250</div>
+        <div class="panel-card-label">Monedas VIP</div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-card-icon">🕒</div>
+        <div class="panel-card-value" id="stat-hours">48h</div>
+        <div class="panel-card-label">Tiempo Jugado</div>
+      </div>
+    </div>
+
+    <!-- Personajes recientes -->
+    <div class="panel-section-title" style="margin-top:1rem;">Personajes Recientes</div>
+    <div class="panel-table-wrap">
+      <table class="panel-table">
+        <thead>
+          <tr>
+            <th>Personaje</th>
+            <th>Clase</th>
+            <th>Nivel</th>
+            <th>Realm</th>
+            <th>Última vez online</th>
+          </tr>
+        </thead>
+        <tbody id="chars-tbody">
+          <!-- Cargado por JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="panel-section-title">Accesos Rápidos</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="stats.html" style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.4rem;background:rgba(0,229,200,0.07);border:1px solid rgba(0,229,200,0.25);border-radius:4px;text-decoration:none;color:var(--teal-glow);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(0,229,200,0.14)'" onmouseout="this.style.background='rgba(0,229,200,0.07)'">📊 Ver Estadísticas</a>
+      <a href="ranking.html" style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.4rem;background:rgba(0,229,200,0.07);border:1px solid rgba(0,229,200,0.25);border-radius:4px;text-decoration:none;color:var(--teal-glow);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(0,229,200,0.14)'" onmouseout="this.style.background='rgba(0,229,200,0.07)'">🏆 Ver Ranking</a>
+      <a href="vip.html" style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.4rem;background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.25);border-radius:4px;text-decoration:none;color:#ffd700;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(255,200,0,0.14)'" onmouseout="this.style.background='rgba(255,200,0,0.07)'">⭐ Panel VIP</a>
+      <a href="armeria.html" style="display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1.4rem;background:rgba(0,229,200,0.07);border:1px solid rgba(0,229,200,0.25);border-radius:4px;text-decoration:none;color:var(--teal-glow);font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(0,229,200,0.14)'" onmouseout="this.style.background='rgba(0,229,200,0.07)'">🛡️ Armería</a>
+    </div>
+  </div>
+
+  <!-- ── CHARACTERS ── -->
+  <div class="panel-section" id="tab-characters">
+    <div class="panel-section-title">Mis Personajes</div>
+    <div class="panel-table-wrap">
+      <table class="panel-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Clase</th>
+            <th>Nivel</th>
+            <th>Raza</th>
+            <th>Facción</th>
+            <th>ilvl</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="chars-full-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── ACCOUNT ── -->
+  <div class="panel-section" id="tab-account">
+    <div class="panel-section-title">Información de Cuenta</div>
+    <div class="info-grid">
+      <div class="info-box">
+        <div class="info-box-head">Datos de la Cuenta</div>
+        <div class="info-row"><span class="info-key">Usuario</span><span class="info-val highlight" id="acc-username">Aventurero</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val">av***@mail.com</span></div>
+        <div class="info-row"><span class="info-key">Registrado</span><span class="info-val">—</span></div>
+        <div class="info-row"><span class="info-key">Estado</span><span class="info-val" style="color:var(--green-neon);">✔ Activa</span></div>
+        <div class="info-row"><span class="info-key">Expansión</span><span class="info-val">Wrath of the Lich King 3.3.5a</span></div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-head">Cambiar Contraseña</div>
+        <div style="padding:1rem 1.3rem;">
+          <div class="form-group">
+            <label class="form-label" style="font-size:0.7rem;">Contraseña Actual</label>
+            <input type="password" class="form-input" placeholder="••••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-size:0.7rem;">Nueva Contraseña</label>
+            <input type="password" class="form-input" placeholder="Mínimo 8 caracteres">
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="font-size:0.7rem;">Confirmar Nueva</label>
+            <input type="password" class="form-input" placeholder="Repetí la nueva contraseña">
+          </div>
+          <button class="form-submit" style="margin-top:0.5rem;padding:0.7rem 1.5rem;font-size:0.7rem;" onclick="alert('Función disponible cuando el servidor esté activo.')">Actualizar Contraseña</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TICKETS ── -->
+  <div class="panel-section" id="tab-tickets">
+    <div class="panel-section-title">Soporte — Tickets <span class="coming-soon">Próximamente</span></div>
+    <div class="empty-state">
+      <div class="empty-state-icon">📩</div>
+      <div class="empty-state-text">El sistema de tickets estará disponible en el lanzamiento.</div>
+      <p style="margin-top:1rem;font-size:0.8rem;color:var(--text-dim);">Mientras tanto, podés contactarnos por Discord.</p>
+      <a href="comunidad.html" style="display:inline-block;margin-top:1.5rem;padding:0.6rem 1.5rem;background:rgba(0,229,200,0.1);border:1px solid rgba(0,229,200,0.35);color:var(--teal-glow);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:2px;text-decoration:none;border-radius:3px;">Ir a Comunidad</a>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── DATOS MOCK (reemplazar con fetch al backend) ──
+const MOCK_USER = {
+  username: 'Drakmaster',
+  accountId: '#00042',
+  rank: '#142',
+  coins: 250,
+  totalHours: 48,
+  isVip: false,
+  lastLogin: new Date().toLocaleString('es-AR'),
+  characters: [
+    { name:'Valdris',   class:'Death Knight', cls:'death-knight', level:80, race:'Humano',     faction:'Alianza', ilvl:245 },
+    { name:'Seraphyl',  class:'Paladin',       cls:'paladin',      level:80, race:'Elfo de Sangre', faction:'Horda', ilvl:232 },
+    { name:'Groknar',   class:'Warrior',       cls:'warrior',      level:72, race:'Orco',      faction:'Horda',  ilvl:138 },
+  ]
+};
+
+function initPanel() {
+  // ── TODO: reemplazar con fetch('/api/user/me', { headers:{Authorization:'Bearer '+localStorage.getItem('drk_token')} })
+  const u = MOCK_USER;
+  document.getElementById('panel-username').textContent = u.username;
+  document.getElementById('panel-accid').textContent    = u.accountId;
+  document.getElementById('acc-username').textContent   = u.username;
+  document.getElementById('stat-chars').textContent     = u.characters.length;
+  document.getElementById('stat-rank').textContent      = u.rank;
+  document.getElementById('stat-coins').textContent     = u.coins;
+  document.getElementById('stat-hours').textContent     = u.totalHours + 'h';
+  document.getElementById('last-login').textContent     = u.lastLogin;
+
+  if (u.isVip) {
+    document.getElementById('panel-rank-badge').innerHTML = '<span>⭐</span> VIP';
+    document.getElementById('panel-rank-badge').classList.add('vip');
+  }
+
+  // Chars resumen
+  const tbody = document.getElementById('chars-tbody');
+  tbody.innerHTML = u.characters.slice(0,3).map(c => `
+    <tr>
+      <td><span class="char-name">${c.name}</span></td>
+      <td><span class="char-class cls-${c.cls}">${c.class}</span></td>
+      <td>${c.level}</td>
+      <td>Drakvelorn</td>
+      <td>${'Ayer'}</td>
+    </tr>
+  `).join('');
+
+  // Chars completos
+  const ftbody = document.getElementById('chars-full-tbody');
+  ftbody.innerHTML = u.characters.map(c => `
+    <tr>
+      <td><span class="char-name">${c.name}</span></td>
+      <td><span class="char-class cls-${c.cls}">${c.class}</span></td>
+      <td>${c.level}</td>
+      <td>${c.race}</td>
+      <td>${c.faction}</td>
+      <td>${c.ilvl}</td>
+      <td><a href="armeria.html" style="color:var(--teal-glow);font-size:0.75rem;text-decoration:none;">Ver →</a></td>
+    </tr>
+  `).join('');
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.panel-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function logout() {
+  localStorage.removeItem('drk_token');
+  window.location.href = 'login.html';
+}
+
+document.addEventListener('DOMContentLoaded', initPanel);
+</script>
+</body>
+</html>

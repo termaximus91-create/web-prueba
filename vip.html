@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel VIP — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .panel-wrapper {
+      min-height: 100vh;
+      padding: 90px 2rem 5rem;
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── PAGE TOP ── */
+    .page-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 3rem; padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255,200,0,0.15);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .page-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.5rem;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255,215,0,0.4);
+    }
+    .page-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; letter-spacing: 4px; color: #ffd700;
+      text-transform: uppercase; margin-bottom: 4px; opacity: 0.7;
+    }
+
+    /* ── COINS DISPLAY ── */
+    .coins-bar {
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(255,200,0,0.2);
+      border-radius: 6px;
+      padding: 1.2rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .coins-left { display: flex; align-items: center; gap: 1rem; }
+    .coins-icon { font-size: 2.2rem; }
+    .coins-amount {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 2rem;
+      color: #ffd700;
+      text-shadow: 0 0 16px rgba(255,215,0,0.5);
+    }
+    .coins-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; letter-spacing: 3px; color: rgba(255,200,0,0.6);
+      text-transform: uppercase; margin-top: 2px;
+    }
+    .coins-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .btn-gold {
+      padding: 0.65rem 1.5rem;
+      background: linear-gradient(135deg, rgba(255,200,0,0.15), rgba(200,150,0,0.1));
+      border: 1px solid rgba(255,200,0,0.45);
+      border-radius: 3px;
+      color: #ffd700;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover { background: rgba(255,200,0,0.22); box-shadow: 0 0 16px rgba(255,215,0,0.2); }
+
+    /* ── VIP TIERS ── */
+    .vip-tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .vip-card {
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+    .vip-card:hover { transform: translateY(-6px); }
+
+    /* Tiers */
+    .vip-card.bronze {
+      border: 1px solid rgba(205,127,50,0.4);
+      background: linear-gradient(160deg, rgba(30,14,4,0.95), rgba(10,5,2,0.95));
+    }
+    .vip-card.bronze:hover { box-shadow: 0 12px 40px rgba(205,127,50,0.15); }
+    .vip-card.silver {
+      border: 1px solid rgba(192,192,192,0.4);
+      background: linear-gradient(160deg, rgba(14,18,22,0.95), rgba(5,8,12,0.95));
+    }
+    .vip-card.silver:hover { box-shadow: 0 12px 40px rgba(192,192,192,0.12); }
+    .vip-card.gold {
+      border: 1px solid rgba(255,215,0,0.5);
+      background: linear-gradient(160deg, rgba(30,24,2,0.98), rgba(10,8,2,0.98));
+    }
+    .vip-card.gold:hover { box-shadow: 0 12px 40px rgba(255,215,0,0.18); }
+    .vip-card.diamond {
+      border: 1px solid rgba(100,200,255,0.5);
+      background: linear-gradient(160deg, rgba(2,16,30,0.98), rgba(2,10,20,0.98));
+    }
+    .vip-card.diamond:hover { box-shadow: 0 12px 40px rgba(100,200,255,0.15); }
+
+    .vip-card-top {
+      padding: 1.8rem 1.5rem 1.2rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .vip-tier-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .vip-tier-name {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1rem; margin-bottom: 0.2rem;
+    }
+    .bronze .vip-tier-name { color: #cd7f32; text-shadow: 0 0 12px rgba(205,127,50,0.4); }
+    .silver .vip-tier-name { color: #c0c0c0; text-shadow: 0 0 12px rgba(192,192,192,0.35); }
+    .gold .vip-tier-name   { color: #ffd700; text-shadow: 0 0 12px rgba(255,215,0,0.5); }
+    .diamond .vip-tier-name{ color: #64c8ff; text-shadow: 0 0 12px rgba(100,200,255,0.5); }
+    .vip-tier-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem; margin: 0.8rem 0 0.2rem;
+    }
+    .bronze .vip-tier-price { color: #cd7f32; }
+    .silver .vip-tier-price { color: #c0c0c0; }
+    .gold   .vip-tier-price { color: #ffd700; }
+    .diamond .vip-tier-price{ color: #64c8ff; }
+    .vip-tier-period {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .vip-card-body { padding: 1.2rem 1.5rem; }
+    .vip-perk {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      padding: 0.4rem 0;
+      font-size: 0.82rem; color: rgba(200,220,230,0.8);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .vip-perk:last-of-type { border-bottom: none; }
+    .vip-perk-icon { flex-shrink: 0; font-size: 0.9rem; margin-top: 1px; }
+
+    .vip-card-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .btn-vip-buy {
+      display: block; text-align: center;
+      padding: 0.75rem;
+      border-radius: 3px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .bronze .btn-vip-buy { background:rgba(205,127,50,0.12); border:1px solid rgba(205,127,50,0.4); color:#cd7f32; }
+    .silver .btn-vip-buy { background:rgba(192,192,192,0.1); border:1px solid rgba(192,192,192,0.35); color:#c0c0c0; }
+    .gold   .btn-vip-buy { background:rgba(255,215,0,0.12);  border:1px solid rgba(255,215,0,0.5);  color:#ffd700; }
+    .diamond .btn-vip-buy { background:rgba(100,200,255,0.1); border:1px solid rgba(100,200,255,0.4);color:#64c8ff; }
+    .btn-vip-buy:hover { filter: brightness(1.3); }
+
+    /* ── TIENDA ── */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .store-item {
+      background: rgba(4,14,20,0.88);
+      border: 1px solid rgba(255,200,0,0.12);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .store-item:hover { border-color: rgba(255,200,0,0.3); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(255,200,0,0.08); }
+    .store-item-img {
+      height: 100px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, rgba(255,200,0,0.05), rgba(200,150,0,0.08));
+    }
+    .store-item-body { padding: 0.8rem; }
+    .store-item-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem; color: var(--cyan-bright);
+      margin-bottom: 0.3rem;
+    }
+    .store-item-type {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 0.6rem;
+    }
+    .store-item-price {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 0.9rem; color: #ffd700;
+    }
+
+    /* ── HISTORIAL ── */
+    .history-table-wrap {
+      background: rgba(4,14,20,0.88);
+      border: 1px solid rgba(255,200,0,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .history-table-head {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(255,200,0,0.08);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem; letter-spacing: 3px; color: #ffd700;
+      text-transform: uppercase;
+    }
+    .history-table { width:100%; border-collapse:collapse; }
+    .history-table th {
+      padding: 0.7rem 1.5rem;
+      text-align: left;
+      font-family: 'Barlow Condensed',sans-serif;
+      font-size: 0.58rem; letter-spacing: 3px; color: var(--text-dim);
+      text-transform: uppercase;
+      background: rgba(255,200,0,0.03);
+      border-bottom: 1px solid rgba(255,200,0,0.06);
+    }
+    .history-table td {
+      padding: 0.75rem 1.5rem;
+      font-size: 0.82rem; color: var(--text-body);
+      border-bottom: 1px solid rgba(255,200,0,0.04);
+    }
+    .history-table tr:last-child td { border-bottom: none; }
+
+    .section-head {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.65rem; letter-spacing: 4px; color: #ffd700; opacity:0.7;
+      text-transform: uppercase;
+      margin-bottom: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255,200,0,0.1);
+    }
+    .notice-box {
+      background: rgba(255,200,0,0.05);
+      border: 1px solid rgba(255,200,0,0.18);
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      font-size: 0.8rem; color: rgba(255,215,0,0.8);
+      font-family: 'Barlow', sans-serif;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="stats.html">Stats</a></li>
+    <li><a href="ranking.html">Ranking</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="panel.html" class="btn-nav-secondary">← Panel</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+</nav>
+
+<div class="panel-wrapper">
+
+  <!-- PAGE TOP -->
+  <div class="page-top">
+    <div>
+      <div class="page-eyebrow">Beneficios exclusivos</div>
+      <div class="page-title">⭐ Panel VIP</div>
+    </div>
+    <a href="panel.html" style="padding:0.5rem 1rem;background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);border-radius:3px;color:#ffd700;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;text-decoration:none;text-transform:uppercase;">← Panel</a>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice-box">
+    ⭐ <strong>Drakvelorn es 100% Sin Pay-to-Win.</strong> Los beneficios VIP son exclusivamente cosméticos y de comodidad. Ningún ítem VIP otorga ventaja en combate PvP o PvE.
+  </div>
+
+  <!-- MONEDAS -->
+  <div class="coins-bar">
+    <div class="coins-left">
+      <div class="coins-icon">💎</div>
+      <div>
+        <div class="coins-amount" id="coins-display">250</div>
+        <div class="coins-label">Monedas Drako disponibles</div>
+      </div>
+    </div>
+    <div class="coins-actions">
+      <a href="#comprar" class="btn-gold">+ Comprar Monedas</a>
+      <a href="#historial" class="btn-gold">📋 Historial</a>
+    </div>
+  </div>
+
+  <!-- TIERS VIP -->
+  <div class="section-head" style="margin-bottom:1.5rem;">Membresía VIP</div>
+  <div class="vip-tiers">
+
+    <div class="vip-card bronze">
+      <div class="vip-card-top">
+        <div class="vip-tier-icon">🥉</div>
+        <div class="vip-tier-name">Bronce</div>
+        <div class="vip-tier-price">500</div>
+        <div class="vip-tier-period">💎 monedas / mes</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-perk"><span class="vip-perk-icon">🎨</span> 1 título cosmético exclusivo</div>
+        <div class="vip-perk"><span class="vip-perk-icon">💬</span> Color de chat especial</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎁</span> 50 monedas de regalo / mes</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🐾</span> Mascota cosmética Bronce</div>
+      </div>
+      <div class="vip-card-footer">
+        <button class="btn-vip-buy" onclick="buyVip('Bronce')">Activar Bronce</button>
+      </div>
+    </div>
+
+    <div class="vip-card silver">
+      <div class="vip-card-top">
+        <div class="vip-tier-icon">🥈</div>
+        <div class="vip-tier-name">Plata</div>
+        <div class="vip-tier-price">1.000</div>
+        <div class="vip-tier-period">💎 monedas / mes</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-perk"><span class="vip-perk-icon">✨</span> Todo lo de Bronce</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🦄</span> Montura cosmética exclusiva</div>
+        <div class="vip-perk"><span class="vip-perk-icon">💬</span> Acceso a canal VIP en Discord</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎁</span> 120 monedas de regalo / mes</div>
+        <div class="vip-perk"><span class="vip-perk-icon">⚡</span> Prioridad en cola de acceso</div>
+      </div>
+      <div class="vip-card-footer">
+        <button class="btn-vip-buy" onclick="buyVip('Plata')">Activar Plata</button>
+      </div>
+    </div>
+
+    <div class="vip-card gold">
+      <div class="vip-card-top">
+        <div class="vip-tier-icon" style="position:relative;">👑<span style="position:absolute;top:-4px;right:-4px;font-size:0.6rem;background:rgba(255,215,0,0.2);border:1px solid rgba(255,215,0,0.5);border-radius:2px;padding:1px 4px;color:#ffd700;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">POPULAR</span></div>
+        <div class="vip-tier-name">Oro</div>
+        <div class="vip-tier-price">2.000</div>
+        <div class="vip-tier-period">💎 monedas / mes</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-perk"><span class="vip-perk-icon">✨</span> Todo lo de Plata</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🏆</span> Tabardo VIP Oro en juego</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🦅</span> Montura Vuelo Dragón Dorado</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎁</span> 300 monedas de regalo / mes</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🔑</span> Acceso beta a nuevas features</div>
+        <div class="vip-perk"><span class="vip-perk-icon">💌</span> Soporte prioritario por GM</div>
+      </div>
+      <div class="vip-card-footer">
+        <button class="btn-vip-buy" onclick="buyVip('Oro')">Activar Oro</button>
+      </div>
+    </div>
+
+    <div class="vip-card diamond">
+      <div class="vip-card-top">
+        <div class="vip-tier-icon">💎</div>
+        <div class="vip-tier-name">Diamante</div>
+        <div class="vip-tier-price">4.000</div>
+        <div class="vip-tier-period">💎 monedas / mes</div>
+      </div>
+      <div class="vip-card-body">
+        <div class="vip-perk"><span class="vip-perk-icon">✨</span> Todo lo de Oro</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🌟</span> Aura visual única en juego</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎭</span> 3 skins cosméticos exclusivos</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎁</span> 700 monedas de regalo / mes</div>
+        <div class="vip-perk"><span class="vip-perk-icon">📛</span> Nombre en créditos del servidor</div>
+        <div class="vip-perk"><span class="vip-perk-icon">🎙️</span> Canal de voz privado en Discord</div>
+      </div>
+      <div class="vip-card-footer">
+        <button class="btn-vip-buy" onclick="buyVip('Diamante')">Activar Diamante</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TIENDA -->
+  <div id="comprar" class="section-head">Tienda de Ítems Cosméticos</div>
+  <div class="store-grid">
+    <div class="store-item">
+      <div class="store-item-img">🐉</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Dragón Espectral</div>
+        <div class="store-item-type">Montura</div>
+        <div class="store-item-price">💎 800</div>
+      </div>
+    </div>
+    <div class="store-item">
+      <div class="store-item-img">🦊</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Zorro Ártico</div>
+        <div class="store-item-type">Mascota</div>
+        <div class="store-item-price">💎 200</div>
+      </div>
+    </div>
+    <div class="store-item">
+      <div class="store-item-img">✨</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Aura Runestrike</div>
+        <div class="store-item-type">Efecto visual</div>
+        <div class="store-item-price">💎 350</div>
+      </div>
+    </div>
+    <div class="store-item">
+      <div class="store-item-img">🎭</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Máscara del Lich</div>
+        <div class="store-item-type">Transmog</div>
+        <div class="store-item-price">💎 500</div>
+      </div>
+    </div>
+    <div class="store-item">
+      <div class="store-item-img">🌌</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Portal Estelar</div>
+        <div class="store-item-type">Hearthstone skin</div>
+        <div class="store-item-price">💎 150</div>
+      </div>
+    </div>
+    <div class="store-item">
+      <div class="store-item-img">🏵️</div>
+      <div class="store-item-body">
+        <div class="store-item-name">Corona del Alba</div>
+        <div class="store-item-type">Casco cosmético</div>
+        <div class="store-item-price">💎 420</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div id="historial" class="section-head">Historial de Transacciones</div>
+  <div class="history-table-wrap">
+    <div class="history-table-head">Mis Compras</div>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Ítem / Servicio</th>
+          <th>Tipo</th>
+          <th>Costo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody">
+        <!-- Cargado por JS -->
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── TODO: Reemplazar con fetch('/api/vip/history') y fetch('/api/vip/coins') ──
+
+const MOCK_COINS = 250;
+const MOCK_HISTORY = [
+  { date:'12 Abr 2026', item:'Monedas Drako x500',   type:'Recarga',  cost:'— / +500 💎', status:'✔ Completado' },
+  { date:'10 Abr 2026', item:'Zorro Ártico (Mascota)',type:'Cosmético',cost:'200 💎',       status:'✔ Completado' },
+  { date:'08 Abr 2026', item:'Monedas Drako x500',   type:'Recarga',  cost:'— / +500 💎', status:'✔ Completado' },
+  { date:'01 Abr 2026', item:'Aura Runestrike',       type:'Cosmético',cost:'350 💎',       status:'✔ Completado' },
+];
+
+function initVip() {
+  document.getElementById('coins-display').textContent = MOCK_COINS.toLocaleString();
+  document.getElementById('history-tbody').innerHTML = MOCK_HISTORY.map(h=>`
+    <tr>
+      <td style="color:var(--text-dim);font-size:0.78rem;">${h.date}</td>
+      <td style="font-family:'Cinzel',serif;color:var(--cyan-bright);font-size:0.82rem;">${h.item}</td>
+      <td><span style="padding:2px 8px;background:rgba(255,200,0,0.07);border:1px solid rgba(255,200,0,0.2);border-radius:2px;font-size:0.6rem;color:#ffd700;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;">${h.type}</span></td>
+      <td style="color:#ffd700;font-family:'Cinzel',serif;">${h.cost}</td>
+      <td style="color:var(--green-neon);font-size:0.78rem;">${h.status}</td>
+    </tr>
+  `).join('');
+}
+
+function buyVip(tier) {
+  // TODO: fetch('/api/vip/subscribe', {method:'POST', body:JSON.stringify({tier})})
+  alert(`La compra de VIP ${tier} estará disponible cuando el servidor abra. ¡Nos vemos el 27 de Mayo! ⚔️`);
+}
+
+document.addEventListener('DOMContentLoaded', initVip);
+</script>
+</body>
+</html>

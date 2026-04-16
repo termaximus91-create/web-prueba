@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drakvelorn WoW — El Renacer</title>
+  <meta name="description" content="Servidor privado de World of Warcraft. Wrath of the Lich King 3.3.5a. El renacer comienza pronto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="como-jugar.html">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-nav-secondary">Ingresar</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+  <button class="navbar-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="caracteristicas.html">Características</a>
+  <a href="rates.html">Rates</a>
+  <a href="como-jugar.html">Cómo Jugar</a>
+  <a href="comunidad.html">Comunidad</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="armeria.html">Armería</a>
+  <a href="login.html">Ingresar</a>
+  <a href="register.html" class="mobile-cta">Registrarse</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg-layers">
+    <div class="hero-bg-base"></div>
+    <div class="hero-bg-vignette"></div>
+    <div class="hero-bg-fog"></div>
+    <div class="hero-bg-bottom-fade"></div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    <span>BETA ABIERTA &middot; REGISTRATE YA</span>
+  </div>
+
+  <div class="hero-logo-block">
+    <p class="hero-eyebrow">Servidor Privado &middot; Wrath of the Lich King 3.3.5a</p>
+    <h1 class="hero-title">
+      <span class="title-drak">DRAK</span><span class="title-velorn">VELORN</span>
+    </h1>
+    <p class="hero-tagline">EL RENACER COMIENZA PRONTO</p>
+  </div>
+
+  <div class="hero-countdown">
+    <div class="countdown-label-text">&#9876; &nbsp;APERTURA DEL SERVIDOR&nbsp; &#9876;</div>
+    <div id="countdown" class="countdown-display"></div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="https://github.com/termaximus91-create/drakvelorn-updates/releases/download/v0.1/DrakVelornLauncher.exe"
+       class="btn-hero-primary" download>
+      <span class="btn-icon">&#9876;</span>
+      <span>JUGAR AHORA</span>
+    </a>
+    <a href="como-jugar.html" class="btn-hero-secondary">
+      <span>CÓMO JUGAR</span>
+      <span class="btn-arrow">&#8595;</span>
+    </a>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">DRAK<span>VELORN</span></span>
+      <p class="footer-tagline">Wrath of the Lich King &middot; 3.3.5a</p>
+    </div>
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="como-jugar.html">Cómo Jugar</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="armeria.html">Armería</a></li>
+        <li><a href="register.html">Registrarse</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>Drakvelorn WoW es un servidor privado sin fines de lucro. World of Warcraft&reg; es marca registrada de Blizzard Entertainment&reg;. Este proyecto no tiene afiliación oficial.</p>
+    <p>&copy; 2026 Drakvelorn Team</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ranking — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .panel-wrapper {
+      min-height: 100vh;
+      padding: 90px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 2.5rem; padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(0,229,200,0.15);
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .page-title {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1.5rem;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 20px rgba(77,217,232,0.4);
+    }
+    .page-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.6rem; letter-spacing: 4px; color: var(--teal-glow);
+      text-transform: uppercase; margin-bottom: 4px;
+    }
+
+    /* ── TABS ── */
+    .rank-tabs {
+      display: flex; gap: 0;
+      border-bottom: 1px solid rgba(0,229,200,0.12);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+    }
+    .rank-tab {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase;
+      padding: 0.9rem 1.5rem;
+      color: var(--text-dim);
+      border: none; border-bottom: 2px solid transparent;
+      background: none; cursor: pointer;
+      transition: all 0.25s ease; white-space: nowrap;
+    }
+    .rank-tab:hover { color: var(--text-body); }
+    .rank-tab.active { color: var(--teal-glow); border-bottom-color: var(--teal-glow); text-shadow: 0 0 8px rgba(0,229,200,0.4); }
+
+    /* ── SECTION ── */
+    .rank-section { display: none; animation: fadeIn 0.3s ease; }
+    .rank-section.active { display: block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── FILTER ROW ── */
+    .filter-row {
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      padding: 5px 14px;
+      background: rgba(0,229,200,0.05);
+      border: 1px solid rgba(0,229,200,0.18);
+      border-radius: 2px;
+      color: var(--text-dim);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.62rem; letter-spacing: 2px;
+      text-transform: uppercase; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(0,229,200,0.12);
+      border-color: rgba(0,229,200,0.45);
+      color: var(--teal-glow);
+    }
+
+    /* ── RANKING TABLE ── */
+    .rank-table-wrap {
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(0,229,200,0.14);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .rank-table { width: 100%; border-collapse: collapse; }
+    .rank-table th {
+      padding: 0.8rem 1.2rem;
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.58rem; letter-spacing: 3px;
+      color: var(--text-dim); text-transform: uppercase;
+      background: rgba(0,229,200,0.04);
+      border-bottom: 1px solid rgba(0,229,200,0.08);
+    }
+    .rank-table td {
+      padding: 0.85rem 1.2rem;
+      font-size: 0.84rem;
+      color: var(--text-body);
+      border-bottom: 1px solid rgba(0,229,200,0.05);
+    }
+    .rank-table tr:last-child td { border-bottom: none; }
+    .rank-table tr:hover td { background: rgba(0,229,200,0.03); }
+
+    /* Posición */
+    .pos-cell {
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 1rem;
+      width: 50px;
+      text-align: center;
+    }
+    .pos-gold   { color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+    .pos-silver { color: #c0c0c0; text-shadow: 0 0 10px rgba(192,192,192,0.4); }
+    .pos-bronze { color: #cd7f32; text-shadow: 0 0 10px rgba(205,127,50,0.4); }
+    .pos-normal { color: var(--text-dim); }
+
+    /* Nombre */
+    .rank-name { font-family: 'Cinzel', serif; color: var(--cyan-bright); }
+    .rank-name a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
+    .rank-name a:hover { color: var(--teal-glow); }
+
+    /* Clase tag */
+    .cls-dk    { background:rgba(196,30,59,0.12); color:#c41e3b; border:1px solid rgba(196,30,59,0.25); padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-pal   { background:rgba(244,140,186,0.1); color:#f48cba; border:1px solid rgba(244,140,186,0.2); padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-war   { background:rgba(198,155,109,0.1); color:#c69b6d; border:1px solid rgba(198,155,109,0.2); padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-mag   { background:rgba(63,199,235,0.1);  color:#3fc7eb; border:1px solid rgba(63,199,235,0.2);  padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-hun   { background:rgba(170,211,114,0.1); color:#aad372; border:1px solid rgba(170,211,114,0.2); padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-sha   { background:rgba(0,112,222,0.1);   color:#0070de; border:1px solid rgba(0,112,222,0.2);   padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-dru   { background:rgba(255,124,10,0.1);  color:#ff7c0a; border:1px solid rgba(255,124,10,0.2);  padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-rog   { background:rgba(255,244,104,0.1); color:#fff468; border:1px solid rgba(255,244,104,0.2); padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+    .cls-pri   { background:rgba(255,255,255,0.05);color:#ffffff; border:1px solid rgba(255,255,255,0.15);padding:2px 7px; border-radius:2px; font-size:0.6rem; letter-spacing:1px; }
+
+    /* Facción */
+    .fac-horda   { color:#e53935; }
+    .fac-alianza { color:#4a90d9; }
+
+    /* Valor destacado */
+    .val-hi { color: var(--teal-glow); font-family: 'Cinzel', serif; font-size:0.9rem; }
+    .val-gold { color:#ffd700; font-family:'Cinzel',serif; }
+
+    /* Podio top 3 */
+    .podium-wrap {
+      display: flex; justify-content: center; gap: 1.5rem;
+      margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .podium-card {
+      background: rgba(4,14,20,0.9);
+      border: 1px solid rgba(0,229,200,0.18);
+      border-radius: 8px;
+      padding: 1.5rem 1.2rem;
+      text-align: center; min-width: 160px;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .podium-card:hover { transform: translateY(-4px); }
+    .podium-card.first {
+      border-color: rgba(255,215,0,0.4);
+      box-shadow: 0 0 24px rgba(255,215,0,0.08);
+    }
+    .podium-card.second { border-color: rgba(192,192,192,0.3); }
+    .podium-card.third  { border-color: rgba(205,127,50,0.3); }
+    .podium-pos  { font-family:'Cinzel Decorative',cursive; font-size:1.8rem; }
+    .podium-name { font-family:'Cinzel',serif; font-size:0.9rem; color:var(--cyan-bright); margin:0.4rem 0; }
+    .podium-sub  { font-size:0.72rem; color:var(--text-dim); }
+    .podium-val  { font-family:'Cinzel Decorative',cursive; font-size:1.2rem; margin-top:0.5rem; }
+  </style>
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="stats.html">Stats</a></li>
+    <li><a href="ranking.html" style="color:var(--teal-glow);">Ranking</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="panel.html" class="btn-nav-secondary">← Panel</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+</nav>
+
+<div class="panel-wrapper">
+
+  <div class="page-top">
+    <div>
+      <div class="page-eyebrow">Tabla de posiciones</div>
+      <div class="page-title">🏆 Ranking</div>
+    </div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;">
+      Actualizado: <span id="last-update">—</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="rank-tabs">
+    <button class="rank-tab active" onclick="switchRank('pvp', this)">⚔️ PvP — Arena</button>
+    <button class="rank-tab" onclick="switchRank('bg', this)">🛡️ Battlegrounds</button>
+    <button class="rank-tab" onclick="switchRank('pve', this)">🔥 PvE</button>
+    <button class="rank-tab" onclick="switchRank('guilds', this)">🏰 Guilds</button>
+  </div>
+
+  <!-- ── PvP ARENA ── -->
+  <div class="rank-section active" id="rank-pvp">
+    <div class="filter-row" id="arena-filters">
+      <button class="filter-btn active" onclick="setArena('2v2',this)">2v2</button>
+      <button class="filter-btn" onclick="setArena('3v3',this)">3v3</button>
+      <button class="filter-btn" onclick="setArena('5v5',this)">5v5</button>
+    </div>
+    <!-- Podio -->
+    <div class="podium-wrap" id="pvp-podium"></div>
+    <!-- Tabla -->
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Personaje</th>
+            <th>Clase</th>
+            <th>Facción</th>
+            <th>Rating</th>
+            <th>W</th>
+            <th>L</th>
+            <th>% Win</th>
+          </tr>
+        </thead>
+        <tbody id="pvp-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── BG ── -->
+  <div class="rank-section" id="rank-bg">
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Personaje</th>
+            <th>Clase</th>
+            <th>Facción</th>
+            <th>Victorias BG</th>
+            <th>Honor Total</th>
+            <th>KB</th>
+          </tr>
+        </thead>
+        <tbody id="bg-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── PvE ── -->
+  <div class="rank-section" id="rank-pve">
+    <div class="filter-row">
+      <button class="filter-btn active">ICC</button>
+      <button class="filter-btn">Ulduar</button>
+      <button class="filter-btn">ToC</button>
+      <button class="filter-btn">Naxxramas</button>
+    </div>
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Guild</th>
+            <th>Facción</th>
+            <th>Jefes</th>
+            <th>Progreso</th>
+            <th>Hard Modes</th>
+            <th>Primer Kill</th>
+          </tr>
+        </thead>
+        <tbody id="pve-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── GUILDS ── -->
+  <div class="rank-section" id="rank-guilds">
+    <div class="rank-table-wrap">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Guild</th>
+            <th>Facción</th>
+            <th>Miembros</th>
+            <th>Nivel Raid</th>
+            <th>Puntos</th>
+            <th>Fundada</th>
+          </tr>
+        </thead>
+        <tbody id="guilds-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// ── MOCK DATA — Reemplazar con fetch('/api/ranking/pvp?bracket=2v2') etc. ──
+
+const CLASSES = {
+  'Death Knight':'cls-dk','Paladin':'cls-pal','Warrior':'cls-war',
+  'Mage':'cls-mag','Hunter':'cls-hun','Shaman':'cls-sha',
+  'Druid':'cls-dru','Rogue':'cls-rog','Priest':'cls-pri'
+};
+
+const MOCK_PVP = [
+  {n:'Valdris',   cls:'Death Knight', fac:'Alianza', rating:2240, w:142,l:38},
+  {n:'Seraphyl',  cls:'Paladin',      fac:'Horda',   rating:2180, w:131,l:42},
+  {n:'Xyrielle',  cls:'Mage',         fac:'Alianza', rating:2155, w:128,l:51},
+  {n:'Gorgoth',   cls:'Warrior',      fac:'Horda',   rating:2090, w:119,l:55},
+  {n:'Thalindra', cls:'Druid',        fac:'Alianza', rating:2070, w:115,l:60},
+  {n:'Kragtusk',  cls:'Shaman',       fac:'Horda',   rating:2010, w:108,l:64},
+  {n:'Aeryndis',  cls:'Hunter',       fac:'Alianza', rating:1980, w:102,l:68},
+  {n:'Nezzarak',  cls:'Rogue',        fac:'Horda',   rating:1950, w:99, l:71},
+  {n:'Lumiaris',  cls:'Priest',       fac:'Alianza', rating:1920, w:95, l:74},
+  {n:'Durokar',   cls:'Warrior',      fac:'Horda',   rating:1890, w:90, l:80},
+];
+
+const MOCK_BG = [
+  {n:'Valdris',  cls:'Death Knight',fac:'Alianza',wins:224,honor:142600,kb:3240},
+  {n:'Kragtusk', cls:'Shaman',      fac:'Horda',  wins:198,honor:128400,kb:2890},
+  {n:'Thalindra',cls:'Druid',       fac:'Alianza',wins:185,honor:118200,kb:2120},
+  {n:'Gorgoth',  cls:'Warrior',     fac:'Horda',  wins:172,honor:109500,kb:2050},
+  {n:'Xyrielle', cls:'Mage',        fac:'Alianza',wins:160,honor:102000,kb:1980},
+];
+
+const MOCK_PVE = [
+  {g:'Orden del Crepúsculo', fac:'Alianza',bosses:'12/12',progress:'ICC 12/12 HC', hm:11,  first:'15 Abr'},
+  {g:'Sangre de la Horda',   fac:'Horda',  bosses:'11/12',progress:'ICC 11/12 HC', hm:9,   first:'16 Abr'},
+  {g:'Los Inmortales',       fac:'Alianza',bosses:'10/12',progress:'ICC 10/12 HC', hm:7,   first:'17 Abr'},
+  {g:'Pacto Oscuro',         fac:'Horda',  bosses:'8/12', progress:'ICC 8/12',     hm:3,   first:'18 Abr'},
+];
+
+const MOCK_GUILDS = [
+  {g:'Orden del Crepúsculo', fac:'Alianza', members:48, raidlvl:'ICC HC', pts:9840, since:'Ene 2026'},
+  {g:'Sangre de la Horda',   fac:'Horda',   members:52, raidlvl:'ICC HC', pts:8620, since:'Ene 2026'},
+  {g:'Los Inmortales',       fac:'Alianza', members:41, raidlvl:'ICC',    pts:7200, since:'Feb 2026'},
+  {g:'Pacto Oscuro',         fac:'Horda',   members:35, raidlvl:'ICC',    pts:5500, since:'Feb 2026'},
+  {g:'Caballeros del Viento',fac:'Alianza', members:29, raidlvl:'Ulduar', pts:3800, since:'Mar 2026'},
+];
+
+function posClass(i) {
+  if(i===0) return 'pos-gold'; if(i===1) return 'pos-silver'; if(i===2) return 'pos-bronze';
+  return 'pos-normal';
+}
+function posMedal(i) {
+  return ['🥇','🥈','🥉'][i] || (i+1);
+}
+
+function buildPodium(data, valFn, labelFn) {
+  return data.slice(0,3).map((r,i) => `
+    <div class="podium-card ${['first','second','third'][i]}">
+      <div class="podium-pos">${posMedal(i)}</div>
+      <div class="podium-name">${r.n || r.g}</div>
+      <div class="podium-sub">${r.cls||r.fac}</div>
+      <div class="podium-val" style="color:${['#ffd700','#c0c0c0','#cd7f32'][i]}">${valFn(r)}</div>
+      <div style="font-size:0.6rem;color:var(--text-dim);margin-top:2px;">${labelFn(r)}</div>
+    </div>
+  `).join('');
+}
+
+function buildPvP() {
+  document.getElementById('pvp-podium').innerHTML = buildPodium(MOCK_PVP, r=>'⚡'+r.rating, r=>r.fac);
+  document.getElementById('pvp-tbody').innerHTML = MOCK_PVP.map((r,i)=>`
+    <tr>
+      <td class="pos-cell ${posClass(i)}">${posMedal(i)}</td>
+      <td><span class="rank-name">${r.n}</span></td>
+      <td><span class="${CLASSES[r.cls]||'cls-war'}">${r.cls}</span></td>
+      <td class="${r.fac==='Horda'?'fac-horda':'fac-alianza'}">${r.fac}</td>
+      <td class="val-gold">${r.rating}</td>
+      <td style="color:var(--green-neon)">${r.w}</td>
+      <td style="color:#ff5555">${r.l}</td>
+      <td class="val-hi">${Math.round(r.w/(r.w+r.l)*100)}%</td>
+    </tr>
+  `).join('');
+}
+
+function buildBG() {
+  document.getElementById('bg-tbody').innerHTML = MOCK_BG.map((r,i)=>`
+    <tr>
+      <td class="pos-cell ${posClass(i)}">${posMedal(i)}</td>
+      <td><span class="rank-name">${r.n}</span></td>
+      <td><span class="${CLASSES[r.cls]||'cls-war'}">${r.cls}</span></td>
+      <td class="${r.fac==='Horda'?'fac-horda':'fac-alianza'}">${r.fac}</td>
+      <td class="val-hi">${r.wins}</td>
+      <td class="val-gold">${r.honor.toLocaleString()}</td>
+      <td>${r.kb.toLocaleString()}</td>
+    </tr>
+  `).join('');
+}
+
+function buildPvE() {
+  document.getElementById('pve-tbody').innerHTML = MOCK_PVE.map((r,i)=>`
+    <tr>
+      <td class="pos-cell ${posClass(i)}">${posMedal(i)}</td>
+      <td style="font-family:'Cinzel',serif;color:var(--cyan-bright);">${r.g}</td>
+      <td class="${r.fac==='Horda'?'fac-horda':'fac-alianza'}">${r.fac}</td>
+      <td class="val-hi">${r.bosses}</td>
+      <td>${r.progress}</td>
+      <td class="val-gold">${r.hm}</td>
+      <td style="color:var(--text-dim);font-size:0.78rem;">${r.first}</td>
+    </tr>
+  `).join('');
+}
+
+function buildGuilds() {
+  document.getElementById('guilds-tbody').innerHTML = MOCK_GUILDS.map((r,i)=>`
+    <tr>
+      <td class="pos-cell ${posClass(i)}">${posMedal(i)}</td>
+      <td style="font-family:'Cinzel',serif;color:var(--cyan-bright);">${r.g}</td>
+      <td class="${r.fac==='Horda'?'fac-horda':'fac-alianza'}">${r.fac}</td>
+      <td>${r.members}</td>
+      <td>${r.raidlvl}</td>
+      <td class="val-gold">${r.pts.toLocaleString()}</td>
+      <td style="color:var(--text-dim);font-size:0.78rem;">${r.since}</td>
+    </tr>
+  `).join('');
+}
+
+function switchRank(id, btn) {
+  document.querySelectorAll('.rank-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.rank-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('rank-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function setArena(bracket, btn) {
+  document.querySelectorAll('#arena-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  // TODO: fetch('/api/ranking/pvp?bracket='+bracket)
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('last-update').textContent = new Date().toLocaleString('es-AR');
+  buildPvP(); buildBG(); buildPvE(); buildGuilds();
+});
+</script>
+</body>
+</html>

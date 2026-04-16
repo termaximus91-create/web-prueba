@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo Jugar — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .page-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 70px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html">Rates</a></li>
+    <li><a href="como-jugar.html" style="color:var(--teal-glow);">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-nav-secondary">Ingresar</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+  <button class="navbar-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="caracteristicas.html">Características</a>
+  <a href="rates.html">Rates</a>
+  <a href="como-jugar.html">Cómo Jugar</a>
+  <a href="comunidad.html">Comunidad</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="armeria.html">Armería</a>
+  <a href="login.html">Ingresar</a>
+  <a href="register.html" class="mobile-cta">Registrarse</a>
+</div>
+
+<!-- CÓMO JUGAR -->
+<section class="section page-hero" id="como-jugar" style="background: linear-gradient(180deg, var(--bg-darkest) 0%, var(--blue-dark, #031318) 50%, var(--bg-darkest) 100%);">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-eyebrow">Guía de inicio</span>
+      <h2 class="section-title">Cómo Jugar</h2>
+      <p class="section-desc">Empezá tu aventura en Drakvelorn en 4 simples pasos.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 3rem;">
+
+      <div class="feature-card reveal" style="text-align:center; padding: 2.5rem 1.5rem;">
+        <div class="feature-card-glow"></div>
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">1️⃣</div>
+        <div style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:3px; color:var(--gold, var(--teal-mid)); margin-bottom:0.8rem; text-transform:uppercase;">Crear cuenta</div>
+        <h3 class="feature-title">Registrate</h3>
+        <p class="feature-desc">Creá tu cuenta gratuita en nuestra web. Solo necesitás un usuario y contraseña.</p>
+        <a href="register.html" style="display:inline-block; margin-top:1rem; padding:0.5rem 1.2rem; background:rgba(0,229,200,0.1); border:1px solid rgba(0,229,200,0.4); color:var(--teal-glow); font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:2px; text-decoration:none; border-radius:2px; transition:all 0.25s ease;" onmouseover="this.style.background='rgba(0,229,200,0.2)'" onmouseout="this.style.background='rgba(0,229,200,0.1)'">CREAR CUENTA →</a>
+        <div class="feature-line"></div>
+      </div>
+
+      <div class="feature-card reveal" style="text-align:center; padding: 2.5rem 1.5rem;">
+        <div class="feature-card-glow"></div>
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">2️⃣</div>
+        <div style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:3px; color:var(--teal-mid); margin-bottom:0.8rem; text-transform:uppercase;">Descargar cliente</div>
+        <h3 class="feature-title">Descargá el Launcher</h3>
+        <p class="feature-desc">Descargá nuestro launcher que instala y actualiza el cliente automáticamente.</p>
+        <a href="https://github.com/termaximus91-create/drakvelorn-updates/releases/download/v0.1/DrakVelornLauncher.exe" download style="display:inline-block; margin-top:1rem; padding:0.5rem 1.2rem; background:rgba(0,229,200,0.1); border:1px solid rgba(0,229,200,0.4); color:var(--teal-glow); font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:2px; text-decoration:none; border-radius:2px; transition:all 0.25s ease;" onmouseover="this.style.background='rgba(0,229,200,0.2)'" onmouseout="this.style.background='rgba(0,229,200,0.1)'">DESCARGAR →</a>
+        <div class="feature-line"></div>
+      </div>
+
+      <div class="feature-card reveal" style="text-align:center; padding: 2.5rem 1.5rem;">
+        <div class="feature-card-glow"></div>
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">3️⃣</div>
+        <div style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:3px; color:var(--teal-mid); margin-bottom:0.8rem; text-transform:uppercase;">Configurar realmlist</div>
+        <h3 class="feature-title">Configurá el Servidor</h3>
+        <p class="feature-desc">El launcher configura automáticamente el realmlist. Si lo hacés manual, usá:<br><br><code style="color:var(--teal-glow); font-size:0.85rem;">drakvelorn.servegame.com</code></p>
+        <div class="feature-line"></div>
+      </div>
+
+      <div class="feature-card reveal" style="text-align:center; padding: 2.5rem 1.5rem;">
+        <div class="feature-card-glow"></div>
+        <div style="font-size: 2.5rem; margin-bottom: 1rem;">4️⃣</div>
+        <div style="font-family:'Cinzel',serif; font-size:0.7rem; letter-spacing:3px; color:var(--teal-mid); margin-bottom:0.8rem; text-transform:uppercase;">A jugar</div>
+        <h3 class="feature-title">¡Entrá al Mundo!</h3>
+        <p class="feature-desc">Iniciá sesión con tu usuario y contraseña, elegí tu personaje y comenzá tu aventura en Azeroth.</p>
+        <div class="feature-line"></div>
+      </div>
+
+    </div>
+
+    <!-- Navegación entre páginas -->
+    <div style="display:flex; justify-content:center; gap:1rem; margin-top:3rem;">
+      <a href="rates.html" class="btn-nav-secondary">← Rates</a>
+      <a href="comunidad.html" class="btn-nav-primary">Comunidad →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">DRAK<span>VELORN</span></span>
+      <p class="footer-tagline">Wrath of the Lich King &middot; 3.3.5a</p>
+    </div>
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="como-jugar.html">Cómo Jugar</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="armeria.html">Armería</a></li>
+        <li><a href="register.html">Registrarse</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>Drakvelorn WoW es un servidor privado sin fines de lucro. World of Warcraft&reg; es marca registrada de Blizzard Entertainment&reg;. Este proyecto no tiene afiliación oficial.</p>
+    <p>&copy; 2026 Drakvelorn Team</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

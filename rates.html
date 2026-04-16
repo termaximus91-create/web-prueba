@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rates — Drakvelorn WoW</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Barlow+Condensed:wght@300;400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    body { overflow-x: hidden; }
+    .page-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 70px;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <span class="logo-drak">DRAK</span><span class="logo-velorn">VELORN</span>
+    <span class="logo-sub">WRATH OF THE LICH KING</span>
+  </a>
+  <ul class="navbar-nav">
+    <li><a href="caracteristicas.html">Características</a></li>
+    <li><a href="rates.html" style="color:var(--teal-glow);">Rates</a></li>
+    <li><a href="como-jugar.html">Cómo Jugar</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="armeria.html">Armería</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-nav-secondary">Ingresar</a>
+    <a href="register.html" class="btn-nav-primary">Registrarse</a>
+  </div>
+  <button class="navbar-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="caracteristicas.html">Características</a>
+  <a href="rates.html">Rates</a>
+  <a href="como-jugar.html">Cómo Jugar</a>
+  <a href="comunidad.html">Comunidad</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="armeria.html">Armería</a>
+  <a href="login.html">Ingresar</a>
+  <a href="register.html" class="mobile-cta">Registrarse</a>
+</div>
+
+<!-- RATES -->
+<section class="rates-section page-hero" id="rates">
+  <div class="rates-inner">
+    <div class="rates-header">
+      <span class="section-eyebrow">Configuración del servidor</span>
+      <h2 class="rates-title">Rates Personalizados <span class="rates-highlight">x5</span></h2>
+      <p class="rates-desc">Experiencia equilibrada y progresiva fiel al espíritu de WotLK &mdash; sin Pay-to-Win.</p>
+    </div>
+    <div class="rates-cards">
+      <div class="rate-card reveal">
+        <div class="rate-card-icon">&#9876;</div>
+        <div class="rate-card-value">x5</div>
+        <div class="rate-card-label">Experiencia</div>
+        <div class="rate-card-bar"><div class="rate-card-fill" style="width:100%"></div></div>
+      </div>
+      <div class="rate-card reveal">
+        <div class="rate-card-icon">&#128296;</div>
+        <div class="rate-card-value">x5</div>
+        <div class="rate-card-label">Profesiones</div>
+        <div class="rate-card-bar"><div class="rate-card-fill" style="width:100%"></div></div>
+      </div>
+      <div class="rate-card reveal">
+        <div class="rate-card-icon">&#128737;</div>
+        <div class="rate-card-value">x5</div>
+        <div class="rate-card-label">Reputación</div>
+        <div class="rate-card-bar"><div class="rate-card-fill" style="width:100%"></div></div>
+      </div>
+      <div class="rate-card reveal">
+        <div class="rate-card-icon">&#128142;</div>
+        <div class="rate-card-value">x5</div>
+        <div class="rate-card-label">Saqueo</div>
+        <div class="rate-card-bar"><div class="rate-card-fill" style="width:100%"></div></div>
+      </div>
+      <div class="rate-card rate-card-special reveal">
+        <div class="rate-card-icon">&#10022;</div>
+        <div class="rate-card-value zero">0</div>
+        <div class="rate-card-label">Pay to Win</div>
+        <div class="rate-card-bar"><div class="rate-card-fill green" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <!-- Tabla de rates detallada -->
+    <div style="max-width:700px; margin:3.5rem auto 0; background:rgba(4,14,20,0.9); border:1px solid rgba(0,229,200,0.18); border-radius:8px; overflow:hidden;">
+      <div style="padding:1.5rem 2rem; border-bottom:1px solid rgba(0,229,200,0.12);">
+        <span style="font-family:'Cinzel',serif; font-size:0.8rem; letter-spacing:3px; color:var(--teal-glow); text-transform:uppercase;">Tabla de Rates Completa</span>
+      </div>
+      <table style="width:100%; border-collapse:collapse;">
+        <thead>
+          <tr style="background:rgba(0,229,200,0.05);">
+            <th style="padding:1rem 2rem; text-align:left; font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid rgba(0,229,200,0.1);">Categoría</th>
+            <th style="padding:1rem 2rem; text-align:center; font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid rgba(0,229,200,0.1);">Rate</th>
+            <th style="padding:1rem 2rem; text-align:left; font-family:'Barlow Condensed',sans-serif; font-size:0.65rem; letter-spacing:3px; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid rgba(0,229,200,0.1);">Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid rgba(0,229,200,0.07);">
+            <td style="padding:1rem 2rem; font-family:'Cinzel',serif; font-size:0.85rem; color:var(--cyan-bright);">Experiencia</td>
+            <td style="padding:1rem 2rem; text-align:center; font-family:'Cinzel Decorative',cursive; color:var(--teal-glow); font-size:1.1rem; font-weight:700; text-shadow:0 0 12px rgba(0,229,200,0.5);">x5</td>
+            <td style="padding:1rem 2rem; font-size:0.82rem; color:var(--text-body);">Quests, mobs y dungeons</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,229,200,0.07); background:rgba(0,229,200,0.02);">
+            <td style="padding:1rem 2rem; font-family:'Cinzel',serif; font-size:0.85rem; color:var(--cyan-bright);">Profesiones</td>
+            <td style="padding:1rem 2rem; text-align:center; font-family:'Cinzel Decorative',cursive; color:var(--teal-glow); font-size:1.1rem; font-weight:700; text-shadow:0 0 12px rgba(0,229,200,0.5);">x5</td>
+            <td style="padding:1rem 2rem; font-size:0.82rem; color:var(--text-body);">Todas las profesiones primarias</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,229,200,0.07);">
+            <td style="padding:1rem 2rem; font-family:'Cinzel',serif; font-size:0.85rem; color:var(--cyan-bright);">Reputación</td>
+            <td style="padding:1rem 2rem; text-align:center; font-family:'Cinzel Decorative',cursive; color:var(--teal-glow); font-size:1.1rem; font-weight:700; text-shadow:0 0 12px rgba(0,229,200,0.5);">x5</td>
+            <td style="padding:1rem 2rem; font-size:0.82rem; color:var(--text-body);">Todas las facciones</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(0,229,200,0.07); background:rgba(0,229,200,0.02);">
+            <td style="padding:1rem 2rem; font-family:'Cinzel',serif; font-size:0.85rem; color:var(--cyan-bright);">Saqueo</td>
+            <td style="padding:1rem 2rem; text-align:center; font-family:'Cinzel Decorative',cursive; color:var(--teal-glow); font-size:1.1rem; font-weight:700; text-shadow:0 0 12px rgba(0,229,200,0.5);">x5</td>
+            <td style="padding:1rem 2rem; font-size:0.82rem; color:var(--text-body);">Oro y objetos de mobs</td>
+          </tr>
+          <tr>
+            <td style="padding:1rem 2rem; font-family:'Cinzel',serif; font-size:0.85rem; color:var(--green-neon);">Pay-to-Win</td>
+            <td style="padding:1rem 2rem; text-align:center; font-family:'Cinzel Decorative',cursive; color:var(--green-neon); font-size:1.1rem; font-weight:700; text-shadow:0 0 12px rgba(0,255,136,0.5);">0</td>
+            <td style="padding:1rem 2rem; font-size:0.82rem; color:var(--text-body);">Solo cosméticos en tienda</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Navegación entre páginas -->
+    <div style="display:flex; justify-content:center; gap:1rem; margin-top:3rem;">
+      <a href="caracteristicas.html" class="btn-nav-secondary">← Características</a>
+      <a href="como-jugar.html" class="btn-nav-primary">Cómo Jugar →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">DRAK<span>VELORN</span></span>
+      <p class="footer-tagline">Wrath of the Lich King &middot; 3.3.5a</p>
+    </div>
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="como-jugar.html">Cómo Jugar</a></li>
+        <li><a href="comunidad.html">Comunidad</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="armeria.html">Armería</a></li>
+        <li><a href="register.html">Registrarse</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>Drakvelorn WoW es un servidor privado sin fines de lucro. World of Warcraft&reg; es marca registrada de Blizzard Entertainment&reg;. Este proyecto no tiene afiliación oficial.</p>
+    <p>&copy; 2026 Drakvelorn Team</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
